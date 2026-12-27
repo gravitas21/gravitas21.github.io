@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Aayush Gautam</title>
-<meta name="claude:search" content="Personal academic website of an astronomy PhD student who simulates star cluster formation. Visitors read about the research, publications, talks, teaching and contact details. Dark indigo page led by a simulation image of young star clusters in gas. Also: researcher homepage, academic portfolio.">
+<meta name="claude:search" content="Personal academic website of an astronomy PhD student who simulates star cluster formation. Visitors read about the research, publications, talks, teaching and contact details. Dark indigo page led by a simulation image of young star clusters in gas, with a simulation movie. Also: researcher homepage, academic portfolio.">
 <meta name="description" content="Aayush Gautam, PhD student in astronomy at the University of Virginia. Simulations of star cluster formation, stellar multiplicity and protoplanetary disks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
@@ -28,8 +28,8 @@ header{position:relative;display:grid;align-items:center;min-height:min(86vh,780
 .soft{color:var(--soft)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .three p{margin-top:12px}
-.three img{width:100%;aspect-ratio:2/1;object-fit:cover}
-figcaption{margin-top:12px}figcaption b{display:block;font-size:24px;color:var(--hot)}
+video{display:block;width:100%;height:auto;background:#080d24}
+figcaption{margin-top:16px;max-width:70ch}
 .lead{font-size:20px;line-height:1.5;margin-bottom:40px}
 .rows li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line)}
 .sub{margin:0 0 16px}.rows+.sub{margin-top:40px}.rows .when{color:var(--hot);font-weight:500}
@@ -67,14 +67,10 @@ nav{justify-content:flex-start;gap:0 18px;background:#080d24b3}
 </div>
 </section>
 <section>
-<h2>After the clouds collide</h2>
-<p class="lead">About 8,000 stars born in a cloud collision, followed after their gas is removed. Subclusters drift apart and shed stars along the way.</p>
-<div class="three">
-<figure><img src="img/t05.jpg" alt="Several compact subclusters close together over purple gas filaments"><figcaption><b>5 million years</b>Subclusters sit close to where they formed.</figcaption></figure>
-<figure><img src="img/t10.jpg" alt="Subclusters spreading to the right, with loose stars between them"><figcaption><b>10 million years</b>They separate, with loose stars in between.</figcaption></figure>
-<figure><img src="img/t18.jpg" alt="Two dense subclusters far apart with thin lines tracing their paths"><figcaption><b>18 million years</b>Two dense subclusters are tens of parsecs apart.</figcaption></figure>
-</div>
-<p class="soft" style="margin-top:28px">Each frame is about 65 parsecs wide. Lines trace the two subclusters' paths. The purple gas is a snapshot from 4.1 million years, shown for reference.</p>
+<h2>When clouds collide</h2>
+<p class="lead">Two giant molecular clouds collide and form about 19,000 stars. Once the gas is gone, the young subclusters drift apart, and two of them later merge.</p>
+<figure><video id="collision" src="video/cloud-collision.mp4" poster="img/collision-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Simulation movie: two gas clouds collide, stars form in the compressed gas, and subclusters of stars move apart over 23 million years"></video>
+<figcaption class="soft">36 seconds, covering about 23 million years. Gas is purple. Each star is coloured by the subcluster it ends up in. After 4.2 million years the gas is removed and shown only for reference.</figcaption></figure>
 </section>
 <section id="publications" class="band">
 <h2>Publications</h2>
@@ -134,4 +130,13 @@ nav{justify-content:flex-start;gap:0 18px;background:#080d24b3}
 </section>
 </main>
 <footer id="contact"><h2>Get in touch</h2><p><a href="mailto:nyd2jp@virginia.edu">nyd2jp@virginia.edu</a><br>Department of Astronomy, University of Virginia, Charlottesville, VA 22904</p></footer>
+<script>
+{const v=document.getElementById('collision');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+let auto=false;
+new IntersectionObserver(([e])=>{
+if(e.isIntersecting&&!auto){auto=true;v.play().catch(()=>{})}
+else if(!e.isIntersecting&&!v.paused){v.pause();auto=false}
+},{threshold:.4}).observe(v)}}
+</script>
 </body></html>
