@@ -41,8 +41,7 @@ article>h3{font-size:26px;max-width:34em;margin-bottom:8px}
 .paper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:8px;align-items:start}
 .paper figure{margin-top:28px}.paper img{width:100%;height:auto}
 h4{margin:28px 0 6px;font-size:17px;color:var(--hot)}.paper ul{list-style:disc;padding-left:20px}.paper li+li{margin-top:8px}
-.hill{height:88px;border:1px solid var(--line);background:var(--band)}.hill span{display:grid;place-items:center;width:28.4%;height:100%;background:var(--hot);color:#1a1033;font-weight:700}
-.ends{display:flex;justify-content:space-between;margin-top:8px}
+.hill p{margin:18px 0 6px}.hill p:first-child{margin-top:0}.hill div{background:var(--band)}.hill i{display:block;height:36px;background:var(--hot)}.hill .all{background:var(--line)}
 .sub{margin:0 0 16px}.rows+.sub{margin-top:40px}.rows .when{color:var(--hot);font-weight:500}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
 footer{padding-block:56px;background:var(--hot);color:#1a1033}footer a{color:#1a1033}footer a:hover{color:#2b2362}
@@ -124,11 +123,15 @@ nav{justify-content:flex-start;gap:0 18px;background:#080d24b3}
 <h3 id="head-moons">Orbital stability analysis of hypothetical Earth-mass and Luna-mass moons in the Sagarmatha (HD 100777) star system</h3>
 <p class="soft">First author, PASJ 74, 815. <a href="https://doi.org/10.1093/pasj/psac037">Read the paper</a></p>
 <div class="paper"><div>
-<h4>The question</h4><p>No moon has been confirmed around a planet outside the solar system. Could the Jupiter-mass planet Laligurans (HD 100777b) keep one?</p>
-<h4>What we did</h4><p>We simulated the orbits of an Earth-mass moon and a Luna-mass moon around the planet. We mapped which orbits are regular, chaotic or unstable with the MEGNO chaos indicator, then followed selected orbits for up to 10 billion periods.</p>
-<h4>What we found</h4><ul><li>Both moons can stay in stable orbits if those orbits are nearly circular.</li><li>The stable zone runs from the planet’s Roche limit out to 28.4% of its Hill radius.</li></ul>
-<h4>Why it matters</h4><p>Thousands of exoplanets are known. This study shows where moons could survive around one of them.</p>
-</div><figure><div class="hill" role="img" aria-label="Bar showing the stable zone reaching 28.4 percent of the way to the Hill radius"><span>Stable</span></div><div class="ends"><span>Planet</span><span>Hill radius</span></div><figcaption class="soft">The stable zone for low-eccentricity moons reaches 28.4% of the Hill radius, the distance where the star’s gravity takes over. Drawn for this page from the published result.</figcaption></figure></div>
+<h4>The question</h4><p>Could the Jupiter-mass planet Laligurans (HD 100777b) keep a moon? It circles the Sun-like star Sagarmatha every 384 days on a stretched orbit, and the star’s pull can strip moons away.</p>
+<h4>What we did</h4><p>We used REBOUND to follow 5,000 test particles around the planet for 10,000 years. We then tracked Earth-mass and Luna-mass moons on selected orbits for up to 10 million years, and mapped regular and chaotic orbits with the MEGNO indicator.</p>
+<h4>What we found</h4><ul><li>Moons can survive out to about 0.021 au from the planet, or 28.4% of its Hill radius. Farther out, the star’s pull ejects them.</li><li>Earth-mass and Luna-mass moons have nearly the same outer limit, about 0.02 au.</li><li>The most regular orbits lie between 0.01 and 0.015 au and are only mildly stretched.</li><li>A narrow band of chaos appears near 0.006 to 0.007 au, possibly from a resonance. We left its full analysis for future work.</li></ul>
+<h4>Why it matters</h4><p>No moon has been confirmed around a planet outside the solar system. This study maps where one could last around a known giant planet. It covers moons that orbit in the same direction as the planet, and doesn’t address whether they could be habitable or detected.</p>
+</div><figure><div class="hill" role="img" aria-label="Distances from the planet: most regular orbits from 0.01 to 0.015 au, stable orbits out to 0.021 au, Hill radius at 0.074 au">
+<p>Most regular orbits, 0.01 to 0.015 au</p><div><i style="margin-left:13.5%;width:6.8%"></i></div>
+<p>Stable orbits, out to 0.021 au</p><div><i style="margin-left:1%;width:27.4%"></i></div>
+<p>Hill radius, 0.074 au</p><div><i class="all" style="width:100%"></i></div></div>
+<figcaption class="soft">Distance from the planet, with the planet at the left edge. The Hill radius is roughly where the star’s gravity takes over. Drawn for this page from values in the paper.</figcaption></figure></div>
 </article>
 <article id="paper-architecture" aria-labelledby="head-architecture">
 <h3 id="head-architecture">Exoplanet System Architecture: Sculpting the Inner Regions</h3>
