@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Aayush Gautam</title>
-<meta name="claude:search" content="Personal academic website of an astronomy PhD student who simulates star cluster formation. Visitors read about the research, publications, talks, teaching and contact details. Dark indigo page led by a simulation image of young star clusters in gas, with a simulation movie. Also: researcher homepage, academic portfolio.">
+<meta name="claude:search" content="Personal academic website of an astronomy PhD student who simulates star cluster formation. Visitors read about the research, publications with a tabbed plain-language summary of each paper, talks, teaching and contact details. Dark indigo page led by a simulation image of young star clusters in gas, with a simulation movie. Also: researcher homepage, academic portfolio.">
 <meta name="description" content="Aayush Gautam, PhD student in astronomy at the University of Virginia. Simulations of star cluster formation, stellar multiplicity and protoplanetary disks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
@@ -32,6 +32,17 @@ video{display:block;width:100%;height:auto;background:#080d24}
 figcaption{margin-top:16px;max-width:70ch}
 .lead{font-size:20px;line-height:1.5;margin-bottom:40px}
 .rows li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.tabs a{padding:10px 18px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.3}
+.tabs a span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.tabs a:hover{border-color:var(--hot)}.tabs [aria-selected=true]{background:var(--hot);border-color:var(--hot);color:#1a1033}.tabs [aria-selected=true] span{color:#1a1033}
+article{scroll-margin-top:140px}article+article{margin-top:56px}.tabbed article{margin-top:0}
+article>h3{font-size:26px;max-width:34em;margin-bottom:8px}
+.paper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:8px;align-items:start}
+.paper figure{margin-top:28px}.paper img{width:100%;height:auto}
+h4{margin:28px 0 6px;font-size:17px;color:var(--hot)}.paper ul{list-style:disc;padding-left:20px}.paper li+li{margin-top:8px}
+.hill{height:88px;border:1px solid var(--line);background:var(--band)}.hill span{display:grid;place-items:center;width:28.4%;height:100%;background:var(--hot);color:#1a1033;font-weight:700}
+.ends{display:flex;justify-content:space-between;margin-top:8px}
 .sub{margin:0 0 16px}.rows+.sub{margin-top:40px}.rows .when{color:var(--hot);font-weight:500}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
 footer{padding-block:56px;background:var(--hot);color:#1a1033}footer a{color:#1a1033}footer a:hover{color:#2b2362}
@@ -42,7 +53,7 @@ header::before{content:"";display:block;height:min(52vh,380px);background:url(im
 .credit{position:static;display:block;padding:8px 20px 0;color:var(--soft)}
 .intro{width:auto;margin:0;padding:28px 20px 48px}
 nav{justify-content:flex-start;gap:0 18px;background:#080d24b3}
-.three,.two{grid-template-columns:minmax(0,1fr)}
+.three,.two,.paper{grid-template-columns:minmax(0,1fr)}.paper{gap:0}.tabs a{flex:1 1 40%}
 .rows li{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <nav aria-label="Main"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
@@ -76,17 +87,71 @@ nav{justify-content:flex-start;gap:0 18px;background:#080d24b3}
 <h2>Publications</h2>
 <h3 class="sub">First author</h3>
 <ul class="rows">
-<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1093/mnras/stag1721">Star cluster formation from turbulent clumps. V. Stellar clustering around massive stars</a></h3><p class="soft"><b>A. Gautam</b>, J. P. Farias, J. C. Tan. MNRAS 552, stag1721</p></div></li>
-<li><span class="when">2025</span><div><h3><a href="https://doi.org/10.1093/mnras/stae2650">Star cluster formation from turbulent clumps. IV. Protoplanetary disc evolution</a></h3><p class="soft"><b>A. Gautam</b>, J. P. Farias, J. C. Tan. MNRAS 536, 298</p></div></li>
-<li><span class="when">2022</span><div><h3><a href="https://doi.org/10.1093/pasj/psac037">Orbital stability analysis of hypothetical Earth-mass and Luna-mass moons in the Sagarmatha (HD 100777) star system</a></h3><p class="soft"><b>A. Gautam</b>, A. Bashyal, S. K. Bhattarai, S. Satyal. PASJ 74, 815</p></div></li>
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1093/mnras/stag1721">Star cluster formation from turbulent clumps. V. Stellar clustering around massive stars</a></h3><p class="soft"><b>A. Gautam</b>, J. P. Farias, J. C. Tan. MNRAS 552, stag1721. <a href="#paper-clustering">Summary</a></p></div></li>
+<li><span class="when">2025</span><div><h3><a href="https://doi.org/10.1093/mnras/stae2650">Star cluster formation from turbulent clumps. IV. Protoplanetary disc evolution</a></h3><p class="soft"><b>A. Gautam</b>, J. P. Farias, J. C. Tan. MNRAS 536, 298. <a href="#paper-disks">Summary</a></p></div></li>
+<li><span class="when">2022</span><div><h3><a href="https://doi.org/10.1093/pasj/psac037">Orbital stability analysis of hypothetical Earth-mass and Luna-mass moons in the Sagarmatha (HD 100777) star system</a></h3><p class="soft"><b>A. Gautam</b>, A. Bashyal, S. K. Bhattarai, S. Satyal. PASJ 74, 815. <a href="#paper-moons">Summary</a></p></div></li>
 </ul>
 <h3 class="sub">Co-author</h3>
 <ul class="rows">
-<li><span class="when">Under review</span><div><h3><a href="https://arxiv.org/abs/2608.22649">Exoplanet System Architecture: Sculpting the Inner Regions</a></h3><p class="soft">M. Swain, G. Bryden, and 15 others, including <b>A. Gautam</b>. Under review at A&amp;A</p></div></li>
-<li><span class="when">2024</span><div><h3><a href="https://doi.org/10.1051/0004-6361/202348094">Near-infrared observations of outflows and young stellar objects in the massive star-forming region AFGL 5180</a></h3><p class="soft">S. Crowe, R. Fedriani, J. C. Tan, and 30 others, including <b>A. Gautam</b>. A&amp;A 682, A2</p></div></li>
+<li><span class="when">Under review</span><div><h3><a href="https://arxiv.org/abs/2608.22649">Exoplanet System Architecture: Sculpting the Inner Regions</a></h3><p class="soft">M. Swain, G. Bryden, and 15 others, including <b>A. Gautam</b>. Under review at A&amp;A. <a href="#paper-architecture">Summary</a></p></div></li>
+<li><span class="when">2024</span><div><h3><a href="https://doi.org/10.1051/0004-6361/202348094">Near-infrared observations of outflows and young stellar objects in the massive star-forming region AFGL 5180</a></h3><p class="soft">S. Crowe, R. Fedriani, J. C. Tan, and 30 others, including <b>A. Gautam</b>. A&amp;A 682, A2. <a href="#paper-afgl5180">Summary</a></p></div></li>
 </ul>
 </section>
-<section id="talks">
+<section id="papers">
+<h2>Paper summaries</h2>
+<div class="tabs" id="tabs"><a id="tab-clustering" href="#paper-clustering">Massive stars<span>2026</span></a><a id="tab-disks" href="#paper-disks">Planet-forming disks<span>2025</span></a><a id="tab-moons" href="#paper-moons">Exomoons<span>2022</span></a><a id="tab-architecture" href="#paper-architecture">Planetary systems<span>Under review</span></a><a id="tab-afgl5180" href="#paper-afgl5180">AFGL 5180<span>2024</span></a></div>
+<article id="paper-clustering" aria-labelledby="head-clustering">
+<h3 id="head-clustering">Star cluster formation from turbulent clumps. V. Stellar clustering around massive stars</h3>
+<p class="soft">First author, MNRAS 552, stag1721. <a href="https://doi.org/10.1093/mnras/stag1721">Read the paper</a></p>
+<div class="paper"><div>
+<h4>The question</h4><p>Massive stars rarely live alone: about 60% are in triples or larger systems. Are they born that way, or do they pick up companions later?</p>
+<h4>What we did</h4><p>We analyzed N-body simulations of clusters that form gradually, with half of the stars starting in binaries. They cover a range of clump masses, cloud densities and formation speeds. For each massive star, we counted its bound companions and mapped the density of stars around it.</p>
+<h4>What we found</h4><ul><li>Massive stars quickly gather companions through encounters, so many triples and larger systems form after birth.</li><li>Stars at the cluster center have the most companions. Ejected stars are mostly single or in binaries.</li><li>Companions are more common in clusters where stars move slowly and are packed closely.</li><li>Our simulated O stars lack the close triples seen in the SMASH+ survey. Those probably form at birth, when a core or disk fragments.</li></ul>
+<h4>Why it matters</h4><p>The density of stars around a massive star can test how it formed. Our core accretion models give flatter profiles than the STARFORGE competitive accretion simulations, and AFGL 5180 fits the flatter ones better. More regions are needed to settle the question.</p>
+</div><figure><img src="img/papers/clustering.png" width="780" height="627" loading="lazy" alt="Plot of projected stellar density against radius, comparing core accretion models, STARFORGE models and two observed regions"><figcaption class="soft">Density of stars around massive stars in our models (blue), in STARFORGE (orange and brown) and in two observed regions (points). From Figure 11 of the paper, CC BY 4.0.</figcaption></figure></div>
+</article>
+<article id="paper-disks" aria-labelledby="head-disks">
+<h3 id="head-disks">Star cluster formation from turbulent clumps. IV. Protoplanetary disc evolution</h3>
+<p class="soft">First author, MNRAS 536, 298. <a href="https://doi.org/10.1093/mnras/stae2650">Read the paper</a></p>
+<div class="paper"><div>
+<h4>The question</h4><p>Most stars, and the disks that make their planets, grow up in crowded clusters. How much does that environment damage the disks?</p>
+<h4>What we did</h4><p>I added simple disk models to N-body simulations of clusters forming from 3,000 solar-mass clumps. Each disk loses mass by itself, by truncation in binaries and close encounters, and by ultraviolet light from nearby massive stars.</p>
+<h4>What we found</h4><ul><li>Among outside influences, ultraviolet light matters more than close encounters by 10 million years. A disk’s own decay is still the largest loss.</li><li>Natal gas shields disks from this light. Clusters that form slowly keep their gas longer, which gives planets more time to form.</li><li>Disks near the cluster center end up smaller and less massive than those farther out.</li><li>Our standard model resembles disks in the Orion Nebula Cluster at about 3 or 7 million years, depending on cloud density.</li></ul>
+<h4>Why it matters</h4><p>How fast a cluster forms, and how dense its parent cloud is, helps decide how much material is left for planets.</p>
+</div><figure><img src="img/papers/disks.png" loading="lazy" alt="Two plots of the share of disk mass loss caused by internal decay, encounters and radiation, for low and high density clouds"><figcaption class="soft">Share of disk mass lost to internal decay (blue), radiation (green) and encounters (orange) at 10 million years, in low-density (left) and high-density (right) clouds. Clusters form faster toward the right of each plot. From Figure 6 of the paper, CC BY 4.0.</figcaption></figure></div>
+</article>
+<article id="paper-moons" aria-labelledby="head-moons">
+<h3 id="head-moons">Orbital stability analysis of hypothetical Earth-mass and Luna-mass moons in the Sagarmatha (HD 100777) star system</h3>
+<p class="soft">First author, PASJ 74, 815. <a href="https://doi.org/10.1093/pasj/psac037">Read the paper</a></p>
+<div class="paper"><div>
+<h4>The question</h4><p>No moon has been confirmed around a planet outside the solar system. Could the Jupiter-mass planet Laligurans (HD 100777b) keep one?</p>
+<h4>What we did</h4><p>We simulated the orbits of an Earth-mass moon and a Luna-mass moon around the planet. We mapped which orbits are regular, chaotic or unstable with the MEGNO chaos indicator, then followed selected orbits for up to 10 billion periods.</p>
+<h4>What we found</h4><ul><li>Both moons can stay in stable orbits if those orbits are nearly circular.</li><li>The stable zone runs from the planet’s Roche limit out to 28.4% of its Hill radius.</li></ul>
+<h4>Why it matters</h4><p>Thousands of exoplanets are known. This study shows where moons could survive around one of them.</p>
+</div><figure><div class="hill" role="img" aria-label="Bar showing the stable zone reaching 28.4 percent of the way to the Hill radius"><span>Stable</span></div><div class="ends"><span>Planet</span><span>Hill radius</span></div><figcaption class="soft">The stable zone for low-eccentricity moons reaches 28.4% of the Hill radius, the distance where the star’s gravity takes over. Drawn for this page from the published result.</figcaption></figure></div>
+</article>
+<article id="paper-architecture" aria-labelledby="head-architecture">
+<h3 id="head-architecture">Exoplanet System Architecture: Sculpting the Inner Regions</h3>
+<p class="soft">Co-author, led by M. Swain. Under review at A&amp;A. <a href="https://arxiv.org/abs/2608.22649">Read the paper</a></p>
+<div class="paper"><div>
+<h4>The question</h4><p>Many planets orbit very close to their stars. Did they form there, or move in?</p>
+<h4>What the team did</h4><p>The team compared the orbits of transiting multi-planet systems with measured properties of planet-forming disks: where the inner disk ends, where it turns at the same rate as the star, and where dust evaporates.</p>
+<h4>What the team found</h4><ul><li>Planets become rare inside the corotation radius, where the disk turns with the star. This suggests the disk halts their inward migration there.</li><li>Migration through the disk is common, and is needed to explain where the innermost planets are.</li><li>After that, planets pulling on each other reshape orbits between about 20 and 300 stellar radii.</li><li>Planets forming entirely in place appears to be uncommon.</li></ul>
+<h4>Why it matters</h4><p>Statistics of inner disks can show where planets form and how far they move. The authors call for more disk measurements.</p>
+</div><figure><img src="img/papers/architecture.png" loading="lazy" alt="Histograms of planet orbit sizes for multi-planet systems and for resonant systems"><figcaption class="soft">Orbit sizes of planets in multi-planet systems (top) and resonant systems (bottom). The red line marks the corotation radius for a Sun-like star. Figure 8 of Swain et al., CC BY 4.0.</figcaption></figure></div>
+</article>
+<article id="paper-afgl5180" aria-labelledby="head-afgl5180">
+<h3 id="head-afgl5180">Near-infrared observations of outflows and young stellar objects in the massive star-forming region AFGL 5180</h3>
+<p class="soft">Co-author, led by S. Crowe. A&amp;A 682, A2. <a href="https://doi.org/10.1051/0004-6361/202348094">Read the paper</a></p>
+<div class="paper"><div>
+<h4>The question</h4><p>What does the birthplace of a massive star look like up close, and which formation theory does it support?</p>
+<h4>What the team did</h4><p>The team imaged AFGL 5180 in the near-infrared with the Large Binocular Telescope, including adaptive optics, and with Hubble. They added archival ALMA data to find the youngest stars.</p>
+<h4>What the team found</h4><ul><li>At least 40 knots of shocked gas trace jets. The brightest come from a protostar of about 11 solar masses.</li><li>Several other young stars are launching their own outflows.</li><li>Within about 0.1 parsec of the massive protostar there are roughly 1,000 young stellar objects per square parsec.</li><li>Both core accretion and competitive accretion can match that central density. The profile fits competitive accretion inside 0.1 parsec and core accretion farther out.</li></ul>
+<h4>Why it matters</h4><p>It introduced a way to test massive star formation models by counting young stars around a massive protostar. My 2026 paper builds on that comparison.</p>
+</div><figure><img src="img/papers/afgl5180.jpg" loading="lazy" alt="Near-infrared image of glowing gas and stars in AFGL 5180"><figcaption class="soft">AFGL 5180 with adaptive optics on the Large Binocular Telescope. Shocked hydrogen is red. Figure 2 of Crowe et al., CC BY 4.0.</figcaption></figure></div>
+</article>
+</section>
+<section id="talks" class="band">
 <h2>Selected talks</h2>
 <ul class="rows">
 <li><span class="when">January 2027</span><div><h3>249th meeting of the American Astronomical Society</h3><p class="soft">Dynamical stellar population synthesis (upcoming)</p></div></li>
@@ -99,7 +164,7 @@ nav{justify-content:flex-start;gap:0 18px;background:#080d24b3}
 <li><span class="when">September 2022</span><div><h3>Planet and binary formation in gravitationally unstable protoplanetary discs, University of Leicester</h3><p class="soft">Poster</p></div></li>
 </ul>
 </section>
-<section id="background" class="band">
+<section id="background">
 <h2>Background</h2>
 <div class="two">
 <div><h3 class="sub">Education</h3>
@@ -138,5 +203,14 @@ new IntersectionObserver(([e])=>{
 if(e.isIntersecting&&!auto){auto=true;v.play().catch(()=>{})}
 else if(!e.isIntersecting&&!v.paused){v.pause();auto=false}
 },{threshold:.4}).observe(v)}}
+{const box=document.getElementById('tabs'),tabs=[...box.children],panels=tabs.map(t=>document.querySelector(t.hash));
+box.setAttribute('role','tablist');box.setAttribute('aria-label','Papers');document.getElementById('papers').classList.add('tabbed');
+const show=i=>tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].hidden=k!==i});
+tabs.forEach((t,i)=>{t.setAttribute('role','tab');t.setAttribute('aria-controls',panels[i].id);panels[i].setAttribute('role','tabpanel');
+t.addEventListener('click',e=>{e.preventDefault();show(i);history.replaceState(null,'',t.hash)});
+t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click()}})});
+const route=()=>{const i=tabs.findIndex(t=>t.hash===location.hash);if(i>=0){show(i);box.scrollIntoView()}};
+show(0);route();addEventListener('hashchange',route);
+document.querySelectorAll('.rows a[href^="#paper-"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route()}))}
 </script>
 </body></html>
