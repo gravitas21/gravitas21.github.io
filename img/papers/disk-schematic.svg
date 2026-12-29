@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" font-family="'Schibsted Grotesk',system-ui,Arial,sans-serif" font-size="21" font-weight="600" fill="#f3f0ff">
+<title>How a star cluster shapes planet-forming disks (schematic)</title>
+<desc>Aayush Gautam. Licensed CC BY 4.0, https://creativecommons.org/licenses/by/4.0/</desc>
+<defs>
+<radialGradient id="gas" cx=".45" cy=".6"><stop offset="0" stop-color="#5b4a9e"/><stop offset=".75" stop-color="#3a3078"/><stop offset="1" stop-color="#1a1a45"/></radialGradient>
+<radialGradient id="star"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#b9cdff"/><stop offset="1" stop-color="#7f9dff"/></radialGradient>
+<radialGradient id="disk"><stop offset="0" stop-color="#fff3df"/><stop offset=".3" stop-color="#ffb37c"/><stop offset="1" stop-color="#a34f6b"/></radialGradient>
+<marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffd78a"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b9cdff"/></marker>
+</defs>
+<rect width="560" height="500" fill="#080d24"/>
+<circle cx="215" cy="285" r="310" fill="url(#gas)"/>
+<circle cx="205" cy="325" r="158" fill="#171538" stroke="#ff8f8f" stroke-width="3" stroke-dasharray="11 8"/>
+<text x="22" y="42">Natal gas</text>
+<text x="205" y="212" text-anchor="middle" fill="#ffb0b0">Ionized region</text>
+<circle cx="112" cy="315" r="38" fill="url(#star)"/>
+<text x="112" y="382" text-anchor="middle">Massive</text><text x="112" y="406" text-anchor="middle">star</text>
+<g fill="none" stroke="#b9cdff" stroke-width="3"><path d="M156 300q7-11 14 0t14 0 14 0h20" marker-end="url(#b)"/><path d="M156 322q7-11 14 0t14 0 14 0h20" marker-end="url(#b)"/></g>
+<text x="190" y="272" text-anchor="middle" fill="#b9cdff">UV light</text>
+<g transform="translate(278 312) rotate(-22)"><ellipse rx="44" ry="19" fill="url(#disk)"/></g>
+<text x="268" y="370" text-anchor="middle">Exposed</text><text x="268" y="394" text-anchor="middle">disk</text>
+<path d="M432 180C330 250 318 350 424 432" fill="none" stroke="#ffd78a" stroke-width="4" marker-end="url(#a)"/>
+<circle cx="432" cy="180" r="14" fill="#ffd78a"/>
+<text x="382" y="300" fill="#ffd78a">Passing star</text>
+<g transform="translate(270 88) rotate(-22)"><ellipse rx="58" ry="25" fill="url(#disk)"/></g>
+<text x="342" y="84">Shielded</text><text x="342" y="108">disk</text>
+<text x="544" y="484" text-anchor="end" font-size="17" font-weight="400" fill="#c3bde0">Not to scale</text>
+</svg>
